@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StackLens — 3–4 YoE Visual Engineering Platform
+
+An interactive **Next.js + Tailwind CSS** visual learning platform for **MERN** and **Laravel + Vue.js** engineers targeting **3–4 years of experience (mid-to-senior)** mastery across stack internals, **System Design**, and **DevOps**.
+
+Instead of static text summaries, every concept is powered by reusable interactive visual engines, real production incident gotchas, MERN ↔ Laravel+Vue architectural translations, and hands-on verification checklists.
+
+---
+
+## Project Documentation
+
+All planning, curriculum, and architecture specs live inside `docs/`:
+
+- **[Project Documentation & Architecture](./docs/PROJECT_DOCUMENTATION.md)** — Product specs, Next.js App Router routes, TypeScript schema, 5 visual engine designs, and hosting strategy.
+- **[Master Curriculum (101 Topics)](./docs/CURRICULUM_TOPICS.md)** — Complete 5-track topic registry with slugs, priority tags, reusable visual engine mappings, and 3–4 YoE focus areas.
+- **[Development Phases Plan](./docs/DEVELOPMENT_PHASES.md)** — 6-phase rollout plan from Phase 0 shell to all 101 topics, Rosetta Stone, and Readiness Diagnostic.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, SSG via `generateStaticParams`) + TypeScript
+- **Styling:** Tailwind CSS v4 + `clsx` + `tailwind-merge`
+- **Visuals & Code:** Framer Motion + Lucide React + Shiki (build-time syntax highlighting)
+- **Persistence (v1):** Browser `localStorage` via `useProgress` (no database or auth required)
+- **Hosting:** Zero-config deploy to Vercel, Cloudflare Pages, or Netlify
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — Start local development server
+- `npm run build` — Production build + static page generation
+- `npm run lint` — Run ESLint checks
+- `npx tsc --noEmit` — Run TypeScript typechecking
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Current App Routes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/` — Command Center & 5-Track Overview
+- `/tracks` — Filterable Master Curriculum Explorer (`Cmd+K` search available globally)
+- `/tracks/[track]` — Track Roadmap (`shared`, `mern`, `laravel-vue`, `system-design`, `devops`)
+- `/tracks/[track]/[slug]` — 4-Tab Interactive Concept Studio (`Visual Lab`, `Prod Gotcha`, `Stack Bridge`, `Hands-On & Check`)
+- `/compare` — MERN ↔ Laravel + Vue.js Rosetta Stone
+- `/readiness` — 3–4 YoE Production Readiness Diagnostic
